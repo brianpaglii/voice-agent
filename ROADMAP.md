@@ -41,12 +41,14 @@ Suggested pace: 40 study days at about four hours/day (adjust to understanding a
 | 7 Deployment | 3 | 019 Dockerfile; 020 README.md and LEARNED.md review | Another developer can reproduce setup and evaluation with own credentials. |
 | 8 Advanced voice engineering | 7 | Streaming, VAD, endpointing, WebSockets, turn-taking, cancellation, backpressure, profiling | Compare to baseline, measure perceived delay and interruption behavior. |
 
-### Current task: 001 — app/main.py
-Status: not yet confirmed complete. Start here unless LEARNED.md or my message records newer confirmed progress.
+### Task 001 — app/main.py
 Objective: understand the HTTP request lifecycle and initialize the FastAPI application independently. No AI logic, database or provider credentials yet.
 Required concepts: Python modules/packages, virtual environments, HTTP, ASGI versus WSGI, Uvicorn versus FastAPI, routers, OpenAPI, request-response lifecycle, type hints.
-Guiding questions: What does FastAPI do? What does Uvicorn do? How does ASGI connect them? What is a router? How is OpenAPI generated? What belongs in main.py and what does not?
-Acceptance criteria: dedicated environment, dependencies documented, application starts, /docs accessible, /openapi.json accessible, appropriate app title/description/version, no AI logic in main.py, learner can explain every line. Do not write implementation code.
+Acceptance criteria: dedicated environment, dependencies documented, application starts, /docs accessible, /openapi.json accessible, appropriate app title/description/version, no AI logic in main.py.
+
+### Task 002 — app/api/v1/health.py
+Learn how Python imports, APIRouter registration, URL prefixes, HTTP status codes and OpenAPI fit together.
+Register a lightweight liveness endpoint in app/main.py. GET /health should return HTTP 200 with {"status":"ok"} without calling external services. Check that / still works and /health appears in /docs and /openapi.json.
 
 ## Evaluation protocol
 Write 20 multi-turn conversations, not just 20 isolated prompts. The learner authors the scripts and records actual human audio with consent. Use synthetic identities and records. Include Tagalog and Taglish, clean and noisy audio, and natural hesitation. Freeze the evaluation cases before tuning; use separate development examples. For each case record ID, language, fixture, reference transcript(s), expected behavior and prohibited behavior, expected final state, and pass criteria. Avoid real personal data in audio, logs and version control.
@@ -70,5 +72,5 @@ Speech/AI: Whisper https://github.com/openai/whisper ; original paper https://ar
 Books: Chip Huyen, AI Engineering and Designing Machine Learning Systems; Jurafsky & Martin, Speech and Language Processing (https://web.stanford.edu/~jurafsky/slp3/); Richard G. Lyons, Understanding Digital Signal Processing; Brendan Gregg, Systems Performance.
 Search during relevant phases: "Whisper Tagalog accuracy", "streaming ASR TTS pipeline Python", "turn-taking interruption voice agent", "TTS Filipino names pronunciation". Verify primary sources, model documentation, dataset limitations and current prices before decisions. If no browsing is available, use provided links and state what remains unverified.
 
-## Learning journal (LEARNED.md)
-For each task record date, task ID, concepts in my own words, design choices and alternatives, problems and fixes, tests/evidence, unresolved questions, completion status and next task. Start now rather than at the end. Keep it human-authored unless I specifically authorize edits.
+## Progress tracking
+Resume from LEARNED.md or the learner’s latest update. The mentor records progress there. Assess each task through its implementation and observable behavior. Written reflections and quizzes are optional.

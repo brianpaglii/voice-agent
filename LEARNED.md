@@ -1,4 +1,20 @@
-## Task 001 — FastAPI Application Initialization
+# Project progress
+
+## Phase 1 — Backend foundations
+
+| Task | Status | Evidence and remaining checks |
+| --- | --- | --- |
+| 001 — FastAPI initialization | Completed | Implementation accepted. Learner confirmed startup and /docs. |
+| 002 — Health endpoint | Completed | Static review passed. Learner confirmed / and /health work, /docs shows the health tag, and /openapi.json lists /health. |
+
+**Current — Task 003.** Configuration management in `app/core/config.py`. Implementation and verification pending.
+
+---
+
+<details>
+<summary>Original Task 001 notes</summary>
+
+## task 001 — fastapi application initialization
 
 **Date: December 16, 2026**
 
@@ -50,3 +66,5 @@ The application runs as it should be, the docs shows the metadata I added.
 ### Remaining questions
 ---
 Though I read about the concurrency, I am struggling to paint the full picture of the concept of async/await, and how it plays out in doing this project.
+
+</details>
