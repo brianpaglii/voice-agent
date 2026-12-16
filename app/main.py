@@ -1,12 +1,13 @@
 from fastapi import FastAPI
 
 from app.api.v1 import health
+from app.core.config import config
 
 app = FastAPI(
-    title="Voice Agent",
+    title=config.app_name,
     description="An AI-powered voice agent that can perform payment reminder conversations with Filipino Customers using Tagalog, English, and Taglish.",
     summary="Voice agent for payment reminder (Tagalog, English and Taglish)",
-    version="0.1.0",
+    version=config.app_version,
     contact={
         "name" : "Brian Paglinawan",
         "email" : "brian.paglinawan.2002@gmail.com",
