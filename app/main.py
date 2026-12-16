@@ -1,5 +1,7 @@
 from fastapi import FastAPI
 
+from app.api.v1 import health
+
 app = FastAPI(
     title="Voice Agent",
     description="An AI-powered voice agent that can perform payment reminder conversations with Filipino Customers using Tagalog, English, and Taglish.",
@@ -16,6 +18,8 @@ app = FastAPI(
 
 )
 
+app.include_router(health.router)
+
 @app.get("/")
-async def root():
+async def root() -> dict[str, str]:
     return {"message" : "Hello World"}
