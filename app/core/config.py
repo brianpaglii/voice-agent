@@ -1,5 +1,6 @@
 from typing import Literal
 
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -10,6 +11,7 @@ class Config(BaseSettings):
     debug: bool = False
     asr_model: str | None = None
     llm_model: str | None = None
+    llm_api_key: SecretStr | None = None
     tts_voice: str | None = None
 
     model_config = SettingsConfigDict(
