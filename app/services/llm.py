@@ -1,7 +1,11 @@
-import httpx
+import openai
+from openai import AsyncOpenAI
 
 from app.core.config import Config, config
 
+
+class EmptyResponseError(Exception):
+    """Raised when the LLM returns a valid HTTP 200 but no usable text."""
 
 async def talk_to_llm(message: str, config: Config = config) -> str:
     """
@@ -9,43 +13,47 @@ async def talk_to_llm(message: str, config: Config = config) -> str:
 
     Getting an output from LLM model response.
     """
-    if not config.llm_api_key:
+    api_key = config.llm_api_key.get_secret_value().strip() if config.llm_api_key else ""
+    if not api_key:
         raise ValueError("Missing configuration: llm_api_key is not set.")
-    if not config.llm_model:
+
+    llm_model = (config.llm_model or "").strip()
+    if not llm_model:
         raise ValueError("Missing configuration: llm_model is not set.")
 
-    api_key = config.llm_api_key.get_secret_value().strip()
-    llm_model = config.llm_model
-
-    url = "https://api.openai.com/v1/responses"
-    headers = {
-        "Content-Type" : "application/json",
-        "Authorization" : f"Bearer {api_key}",
-    }
-    payload = {
-        "model": llm_model,
-        "input": message,
-    }
-
     try:
-        async with httpx.AsyncClient() as client:
-            response = await client.post(url, headers=headers, json=payload, timeout=30.0)
-            response.raise_for_status()
-            data = response.json()
+        async with AsyncOpenAI(
+            api_key=api_key,
+            timeout=30.0,
+        ) as client:
+            response = await client.responses.create(
+                model=llm_model,
+                reasoning={"effort": "low"},
+                instructions="You are an payment agent that does payment reminders for a company.",
+                input=message,
+            )
 
-    except httpx.HTTPStatusError as exc:
-        raise RuntimeError(f"OpenAI API Error {exc.response.status_code}")
+            if response.status != "completed":
+                reason = getattr(response.incomplete_details, "reason", "unknown")
+                raise EmptyResponseError(f"Response incomplete (status={response.status}, reason={reason})")
 
-    except httpx.RequestError:
-        raise RuntimeError("Network Error talking to OpenAI")
+            reply = (response.output_text or "").strip()
+            if not reply:
+                raise EmptyResponseError("Model returned an empty text response.")
 
+    except openai.AuthenticationError:
+        raise RuntimeError("Authentication Failed.")
 
-    generated_text = "".join(
-        content["text"]
-        for item in data["output"]
-        if item["type"] == "message"
-        for content in item["content"]
-        if content["type"] == "output_text"
-    )
+    except openai.RateLimitError:
+        raise RuntimeError("Rate limit exceeded.")
 
-    return generated_text
+    except openai.APITimeoutError:
+        raise RuntimeError("API request timed out.")
+
+    except openai.APIConnectionError:
+        raise RuntimeError("Connection Failed.")
+
+    except openai.APIStatusError as e:
+        raise RuntimeError(f"API error (status {e.status_code})")
+
+    return reply
