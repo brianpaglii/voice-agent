@@ -9,8 +9,8 @@ app = FastAPI(
     summary="Voice agent for payment reminder (Tagalog, English and Taglish)",
     version=config.app_version,
     contact={
-        "name" : "Brian Paglinawan",
-        "email" : "brian.paglinawan.2002@gmail.com",
+        "name": "Brian Paglinawan",
+        "email": "brian.paglinawan.2002@gmail.com",
     },
     license_info={
         "name" : "MIT License",
@@ -23,4 +23,4 @@ app.include_router(health.router)
 
 @app.get("/")
 async def root() -> dict[str, str]:
-    return {"message" : "Hello World"}
+    return {"message": "Hello World"}

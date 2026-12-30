@@ -2,6 +2,7 @@ import openai
 from openai import AsyncOpenAI
 
 from app.core.config import Config, config
+from app.services.prompts import INSTRUCTIONS
 
 
 class EmptyResponseError(Exception):
@@ -29,8 +30,9 @@ async def talk_to_llm(message: str, config: Config = config) -> str:
             response = await client.responses.create(
                 model=llm_model,
                 reasoning={"effort": "low"},
-                instructions="You are an payment agent that does payment reminders for a company.",
+                instructions=INSTRUCTIONS,
                 input=message,
+                max_output_tokens=200,
             )
 
             if response.status != "completed":
