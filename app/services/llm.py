@@ -8,7 +8,7 @@ from app.services.prompts import INSTRUCTIONS
 class EmptyResponseError(Exception):
     """Raised when the LLM returns a valid HTTP 200 but no usable text."""
 
-async def talk_to_llm(message: str, config: Config = config) -> str:
+async def talk_to_llm(content: str, config: Config = config) -> str:
     """
     talk_to_llm(message) -> str
 
@@ -31,7 +31,7 @@ async def talk_to_llm(message: str, config: Config = config) -> str:
                 model=llm_model,
                 reasoning={"effort": "low"},
                 instructions=INSTRUCTIONS,
-                input=message,
+                input=content,
                 max_output_tokens=200,
             )
 
